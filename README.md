@@ -1,11 +1,11 @@
 # KOL API — Solana KOL Wallet Tracker & Smart Money API (multichain)
 
-[![Chains](https://img.shields.io/badge/chains-Solana%20%7C%20Ethereum%20%7C%20BNB%20%7C%20Base%20%7C%20Robinhood-brightgreen?style=flat-square)](#coverage)
+[![Chains](https://img.shields.io/badge/chains-Solana%20%7C%20Ethereum%20%7C%20BNB%20%7C%20Base%20%7C%20Robinhood%20%7C%20Elysium-brightgreen?style=flat-square)](#coverage)
 [![Wallets](https://img.shields.io/badge/labeled%20wallets-6%2C000%2B-blue?style=flat-square)](#coverage)
 [![Free tier](https://img.shields.io/badge/free%20tier-yes-success?style=flat-square)](https://apidashboard.cabalspy.xyz/register)
 [![Docs](https://img.shields.io/badge/docs-docs.cabalspy.xyz-informational?style=flat-square)](https://docs.cabalspy.xyz/)
 
-**The CabalSpy KOL API tracks what crypto KOLs (Key Opinion Leaders) and smart money wallets buy and sell — in real time, on Solana, Ethereum, BNB Chain, Base and Robinhood Chain.**
+**The CabalSpy KOL API tracks what crypto KOLs (Key Opinion Leaders) and smart money wallets buy and sell — in real time, on Solana, Ethereum, BNB Chain, Base, Robinhood Chain and Elysium.**
 
 - **2,900+ KOL wallets**, each linked to its X (Twitter) profile, name and picture
 - **3,000+ Smart Money wallets**, selected by on-chain track record
@@ -34,6 +34,7 @@ For real-time data get a free API key at **[apidashboard.cabalspy.xyz](https://a
 | BNB Chain | `bnb` | 1,700+ | 600+ | — | BNB |
 | Base | `base` | 1,700+ | 100+ | — | ETH |
 | Robinhood Chain | `rh` | 1,700+ | 650+ | — | ETH |
+| Elysium | `elysium` | 1,700+ | 50+ | — | HYPE |
 
 *As of December 2026 — the lists grow every month.*
 
@@ -74,6 +75,7 @@ One schema for every chain — only `blockchain` changes.
 - **BNB Chain KOL API** — KOL and smart money wallets, values in BNB.
 - **Base KOL API** — KOL and smart money wallets on Base, values in ETH.
 - **Robinhood Chain KOL API** — KOL and smart money wallets on Robinhood's Ethereum L2.
+- **Elysium KOL API** — KOL and smart money wallets on Elysium, the Hyperliquid L2, values in HYPE.
 
 ```bash
 curl "https://api.cabalspy.xyz/v1/transactions/volume?blockchain=bnb&type=kol&hours=24&api_key=YOUR_KEY"
@@ -148,7 +150,7 @@ A KOL API delivers the on-chain activity of Key Opinion Leaders — crypto influ
 KOLs are known personalities. Smart money wallets are anonymous traders selected purely by track record. Both are available through the same endpoints with `type=kol` or `type=smart`.
 
 **Which chains does the KOL API support?**
-Solana, Ethereum, BNB Chain, Base and Robinhood Chain. Solana additionally has whale wallets and bundle detection.
+Solana, Ethereum, BNB Chain, Base, Robinhood Chain and Elysium. Solana additionally has whale wallets and bundle detection.
 
 **Is there a free tier?**
 Yes — the demo endpoint needs no key, and the free plan includes monthly credits. See [pricing](https://www.cabalspy.xyz/pricing/).
