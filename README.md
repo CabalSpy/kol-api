@@ -1,0 +1,165 @@
+# KOL API — Solana KOL Wallet Tracker & Smart Money API (multichain)
+
+[![Chains](https://img.shields.io/badge/chains-Solana%20%7C%20Ethereum%20%7C%20BNB%20%7C%20Base%20%7C%20Robinhood-brightgreen?style=flat-square)](#coverage)
+[![Wallets](https://img.shields.io/badge/labeled%20wallets-6%2C000%2B-blue?style=flat-square)](#coverage)
+[![Free tier](https://img.shields.io/badge/free%20tier-yes-success?style=flat-square)](https://apidashboard.cabalspy.xyz/register)
+[![Docs](https://img.shields.io/badge/docs-docs.cabalspy.xyz-informational?style=flat-square)](https://docs.cabalspy.xyz/)
+
+**The CabalSpy KOL API tracks what crypto KOLs (Key Opinion Leaders) and smart money wallets buy and sell — in real time, on Solana, Ethereum, BNB Chain, Base and Robinhood Chain.**
+
+- **2,900+ KOL wallets**, each linked to its X (Twitter) profile, name and picture
+- **3,000+ Smart Money wallets**, selected by on-chain track record
+- **Whale wallets** on Solana
+- Live trades, holdings, realized and unrealized PnL, leaderboards, cluster signals and bundle detection
+- REST API, WebSocket streams, SDKs for TypeScript, Python and Rust, and an MCP server for AI agents
+
+Used by trading terminals and bots such as Axiom, Trojan, o1 Exchange, Trade Genius and Glyde.
+
+## Try it in 10 seconds
+
+No account, no key — the public demo endpoint returns real KOL wallets (15 minutes delayed, 20 requests per day):
+
+```bash
+curl "https://demo-api.cabalspy.xyz/v1/wallets?blockchain=solana&type=kol"
+```
+
+For real-time data get a free API key at **[apidashboard.cabalspy.xyz](https://apidashboard.cabalspy.xyz/register)**.
+
+## Coverage
+
+| Chain | `blockchain` | KOL wallets | Smart Money wallets | Whales | Currency |
+|---|---|---|---|---|---|
+| Solana | `solana` | 1,200+ | 1,000+ | ✓ | SOL |
+| Ethereum | `eth` | 1,700+ | 700+ | — | ETH |
+| BNB Chain | `bnb` | 1,700+ | 600+ | — | BNB |
+| Base | `base` | 1,700+ | 100+ | — | ETH |
+| Robinhood Chain | `rh` | 1,700+ | 650+ | — | ETH |
+
+*As of December 2026 — the lists grow every month.*
+
+## Solana KOL API
+
+Solana has the deepest coverage: KOL, Smart Money and Whale wallets, live market cap and unrealized PnL, pump.fun tokens and **KOL bundle detection** (KOLs buying through Jito bundles together with their side wallets).
+
+```bash
+# Every Solana KOL wallet with name, X profile and picture
+curl "https://api.cabalspy.xyz/v1/wallets?blockchain=solana&type=kol&api_key=YOUR_KEY"
+
+# Best Solana KOLs of the last 7 days by PnL
+curl "https://api.cabalspy.xyz/v1/wallets/leaderboard?blockchain=solana&type=kol&period=7d&limit=25&api_key=YOUR_KEY"
+
+# Live cluster signal: 5+ KOLs bought the same token within an hour
+curl "https://api.cabalspy.xyz/v1/signals?blockchain=solana&type=kol&mode=cluster&min_wallets=5&hours=1&api_key=YOUR_KEY"
+
+# Which KOLs hold a token right now
+curl "https://api.cabalspy.xyz/v1/tokens/holders?blockchain=solana&mint=MINT_ADDRESS&type=kol&api_key=YOUR_KEY"
+```
+
+## Smart Money API
+
+Smart money wallets are anonymous traders picked by their results, not by their following. Same endpoints, `type=smart`:
+
+```bash
+curl "https://api.cabalspy.xyz/v1/transactions/latest?blockchain=solana&type=smart&limit=50&api_key=YOUR_KEY"
+curl "https://api.cabalspy.xyz/v1/wallets/leaderboard?blockchain=eth&type=smart&period=30d&api_key=YOUR_KEY"
+```
+
+Combine both in one signal: `kol` and `smart` filters gate a token on KOL **and** smart money buys at the same time.
+
+## Multichain KOL API
+
+One schema for every chain — only `blockchain` changes.
+
+- **Ethereum KOL API** — KOL and smart money wallets on Ethereum mainnet, values in ETH.
+- **BNB Chain KOL API** — KOL and smart money wallets, values in BNB.
+- **Base KOL API** — KOL and smart money wallets on Base, values in ETH.
+- **Robinhood Chain KOL API** — KOL and smart money wallets on Robinhood's Ethereum L2.
+
+```bash
+curl "https://api.cabalspy.xyz/v1/transactions/volume?blockchain=bnb&type=kol&hours=24&api_key=YOUR_KEY"
+curl "https://api.cabalspy.xyz/v1/wallets/lookup?address=0xWALLET&api_key=YOUR_KEY"   # searches every chain
+```
+
+## Real-time WebSocket
+
+Trades arrive within a second of landing on-chain. One socket at `wss://stream.cabalspy.xyz` carries every stream:
+
+| Stream | What you get |
+|---|---|
+| `tx` | every KOL, smart money or whale trade with wallet profile, token and position after the trade |
+| `holder` | live holder table of a token |
+| `balance` | native balance of a wallet |
+| `signal` | cluster, entry and exit signals |
+| `count` | how many tracked wallets are in a token |
+| `bundle` | KOL bundle and side-wallet detection (Solana) |
+| `call` | curated token calls |
+
+## REST endpoints
+
+| Area | Endpoints |
+|---|---|
+| Wallets | `/v1/wallets` · `/v1/wallets/lookup` · `/v1/wallets/leaderboard` · `/v1/wallets/history` · `/v1/wallets/tracker` · `/v1/wallets/holdings` · `/v1/wallet/pnl_calendar` · `/v1/wallets/connections` · `POST /v1/wallets/batch` |
+| Tokens | `/v1/tokens/transactions` · `/v1/tokens/stats` · `/v1/tokens/holders` · `POST /v1/tokens/batch` |
+| Feed | `/v1/transactions/latest` · `/v1/transactions/timerange` · `/v1/transactions/count` · `/v1/transactions/volume` |
+| Signals | `/v1/signals` · `/v1/signals/history` · `/v1/analytics` |
+| Calls | `/v1/calls` · `/v1/calls/stats` |
+| Bundles | `/v1/bundle` (Solana) |
+
+Full reference: **[docs.cabalspy.xyz](https://docs.cabalspy.xyz/)**
+
+## SDKs and integrations
+
+| | Install | Repository |
+|---|---|---|
+| TypeScript / JavaScript | `npm install cabalspy` | [cabalspy-js](https://github.com/CabalSpy/cabalspy-js) |
+| Python | `pip install cabalspy` | [cabalspy-python](https://github.com/CabalSpy/cabalspy-python) |
+| Rust | `cargo add cabalspy` | [cabalspy-rust](https://github.com/CabalSpy/cabalspy-rust) |
+| MCP server (Claude, Cursor) | see repo | [CabalSpy-MCP-Server](https://github.com/CabalSpy/CabalSpy-MCP-Server) |
+| x402 pay-per-request (no key) | `npm install cabalspy-x402` | [cabalspy-x402](https://github.com/CabalSpy/cabalspy-x402) · [Python](https://github.com/CabalSpy/cabalspy-x402-python) |
+| SocialFi (CabalSpy ID) | `npm install cabalspy-id` | [cabalspy-id-js](https://github.com/CabalSpy/cabalspy-id-js) · [Python](https://github.com/CabalSpy/cabalspy-id-python) |
+
+```ts
+import { CabalSpy } from 'cabalspy';
+
+const client = new CabalSpy({ apiKey: process.env.CABALSPY_API_KEY });
+const board = await client.wallets.leaderboard({ blockchain: 'solana', type: 'kol', period: '7d' });
+```
+
+```python
+from cabalspy import CabalSpy
+
+client = CabalSpy()  # reads CABALSPY_API_KEY
+board = client.wallets.leaderboard(blockchain="solana", type="kol", period="7d")
+```
+
+### Example projects
+
+- [Leaderboard-Demo](https://github.com/CabalSpy/Leaderboard-Demo) — KOL and smart money leaderboard
+- [Wallet-Tracker-Demo](https://github.com/CabalSpy/Wallet-Tracker-Demo) — wallet tracker in Next.js
+- [kol-realtime-holder-table](https://github.com/CabalSpy/kol-realtime-holder-table) — live KOL holder table with bundle detection
+- [kol-tradingview-integration](https://github.com/CabalSpy/kol-tradingview-integration) — KOL buys and sells on TradingView charts
+
+## FAQ
+
+**What is a KOL API?**
+A KOL API delivers the on-chain activity of Key Opinion Leaders — crypto influencers whose calls move markets. CabalSpy links each KOL wallet to the person's X profile, so you see who bought, when, how much, and how the position performs.
+
+**How is smart money different from a KOL?**
+KOLs are known personalities. Smart money wallets are anonymous traders selected purely by track record. Both are available through the same endpoints with `type=kol` or `type=smart`.
+
+**Which chains does the KOL API support?**
+Solana, Ethereum, BNB Chain, Base and Robinhood Chain. Solana additionally has whale wallets and bundle detection.
+
+**Is there a free tier?**
+Yes — the demo endpoint needs no key, and the free plan includes monthly credits. See [pricing](https://www.cabalspy.xyz/pricing/).
+
+**Can I get KOL data into an AI agent?**
+Yes — through the [MCP server](https://github.com/CabalSpy/CabalSpy-MCP-Server) or keyless via [x402](https://github.com/CabalSpy/cabalspy-x402).
+
+## Links
+
+[Website](https://www.cabalspy.xyz/) · [KOL API](https://www.cabalspy.xyz/kol-api/) · [Solana KOL API](https://www.cabalspy.xyz/solana-kol-api/) · [Smart Money API](https://www.cabalspy.xyz/smart-money-api/) · [Docs](https://docs.cabalspy.xyz/) · [Pricing](https://www.cabalspy.xyz/pricing/) · [Leaderboard](https://leaderboard.cabalspy.xyz/) · [X @CabalSpySol](https://x.com/CabalSpySol) · [Discord](https://discord.gg/YgTPeZ2UYc) · [Telegram](https://t.me/CabalSpyPortal)
+
+## License
+
+MIT — see [LICENSE](LICENSE).
