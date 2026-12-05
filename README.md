@@ -7,7 +7,7 @@
 
 **The CabalSpy KOL API tracks what crypto KOLs (Key Opinion Leaders) and smart money wallets buy and sell — in real time, on Solana, Ethereum, BNB Chain, Base, Robinhood Chain and Elysium.**
 
-- **2,900+ KOL wallets**, each linked to its X (Twitter) profile, name and picture
+- **3,000+ KOL wallets**, each linked to its X (Twitter) profile, name and picture
 - **3,000+ Smart Money wallets**, selected by on-chain track record
 - **Whale wallets** on Solana
 - Live trades, holdings, realized and unrealized PnL, leaderboards, cluster signals and bundle detection
