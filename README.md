@@ -12,6 +12,7 @@
 - **3,000+ Smart Money wallets**, selected by on-chain track record
 - **Whale wallets** on Solana
 - **380,000+ token deployer wallets** (devs) and 2.7M+ tracked launches: tier, bond rate, rugs, dev trades, almost bonded tokens
+- **Snipers and insiders** per token: count and share of the supply, for snipers also right after launch
 - Curated calls with measured hit rates, and webhooks for launches, migrations and rugs
 - Live trades, holdings, realized and unrealized PnL, leaderboards, cluster signals and bundle detection
 - REST API, WebSocket streams, SDKs for TypeScript, Python and Rust, and an MCP server for AI agents
@@ -183,7 +184,7 @@ Yes — through the [MCP server](https://github.com/CabalSpy/CabalSpy-MCP-Server
 
 ## Links
 
-[Website](https://www.cabalspy.xyz/) · [KOL API](https://www.cabalspy.xyz/kol-api/) · [Solana KOL API](https://www.cabalspy.xyz/solana-kol-api/) · [Smart Money API](https://www.cabalspy.xyz/smart-money-api/) · [Deployer API](https://www.cabalspy.xyz/deployer-api/) · [Docs](https://docs.cabalspy.xyz/) · [Pricing](https://www.cabalspy.xyz/pricing/) · [Leaderboard](https://leaderboard.cabalspy.xyz/) · [X @CabalSpySol](https://x.com/CabalSpySol) · [Discord](https://discord.gg/YgTPeZ2UYc) · [Telegram](https://t.me/CabalSpyPortal)
+[Website](https://www.cabalspy.xyz/) · [KOL API](https://www.cabalspy.xyz/kol-api/) · [Solana KOL API](https://www.cabalspy.xyz/solana-kol-api/) · [Smart Money API](https://www.cabalspy.xyz/smart-money-api/) · [Deployer API](https://www.cabalspy.xyz/deployer-api/) · [Sniper API](https://www.cabalspy.xyz/sniper-api/) · [Insider API](https://www.cabalspy.xyz/insider-api/) · [Docs](https://docs.cabalspy.xyz/) · [Pricing](https://www.cabalspy.xyz/pricing/) · [Leaderboard](https://leaderboard.cabalspy.xyz/) · [X @CabalSpySol](https://x.com/CabalSpySol) · [Discord](https://discord.gg/YgTPeZ2UYc) · [Telegram](https://t.me/CabalSpyPortal)
 
 ## License
 
