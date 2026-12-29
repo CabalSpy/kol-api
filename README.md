@@ -1,7 +1,8 @@
-# KOL API — Solana KOL Wallet Tracker & Smart Money API (multichain)
+# KOL API — Solana KOL Wallet Tracker, Smart Money & Token Deployer API (multichain)
 
 [![Chains](https://img.shields.io/badge/chains-Solana%20%7C%20Ethereum%20%7C%20BNB%20%7C%20Base%20%7C%20Robinhood%20%7C%20Elysium-brightgreen?style=flat-square)](#coverage)
 [![Wallets](https://img.shields.io/badge/labeled%20wallets-6%2C000%2B-blue?style=flat-square)](#coverage)
+[![Deployers](https://img.shields.io/badge/token%20deployers-380%2C000%2B-blue?style=flat-square)](#deployer-api)
 [![Free tier](https://img.shields.io/badge/free%20tier-yes-success?style=flat-square)](https://apidashboard.cabalspy.xyz/register)
 [![Docs](https://img.shields.io/badge/docs-docs.cabalspy.xyz-informational?style=flat-square)](https://docs.cabalspy.xyz/)
 
@@ -10,6 +11,8 @@
 - **3,000+ KOL wallets**, each linked to its X (Twitter) profile, name and picture
 - **3,000+ Smart Money wallets**, selected by on-chain track record
 - **Whale wallets** on Solana
+- **380,000+ token deployer wallets** (devs) and 2.7M+ tracked launches: tier, bond rate, rugs, dev trades, almost bonded tokens
+- Curated calls with measured hit rates, and webhooks for launches, migrations and rugs
 - Live trades, holdings, realized and unrealized PnL, leaderboards, cluster signals and bundle detection
 - REST API, WebSocket streams, SDKs for TypeScript, Python and Rust, and an MCP server for AI agents
 
@@ -27,20 +30,20 @@ For real-time data get a free API key at **[apidashboard.cabalspy.xyz](https://a
 
 ## Coverage
 
-| Chain | `blockchain` | KOL wallets | Smart Money wallets | Whales | Currency |
-|---|---|---|---|---|---|
-| Solana | `solana` | 1,300+ | 1,000+ | ✓ | SOL |
-| Ethereum | `eth` | 2,100+ | 700+ | — | ETH |
-| BNB Chain | `bnb` | 2,100+ | 600+ | — | BNB |
-| Base | `base` | 2,100+ | 100+ | — | ETH |
-| Robinhood Chain | `rh` | 2,100+ | 650+ | — | ETH |
-| Elysium | `elysium` | 2,100+ | 50+ | — | HYPE |
+| Chain | `blockchain` | KOL wallets | Smart Money wallets | Whales | Token deployers | Currency |
+|---|---|---|---|---|---|---|
+| Solana | `solana` | 1,300+ | 1,000+ | ✓ | 240,000+ | SOL |
+| Ethereum | `eth` | 2,100+ | 700+ | — | 4,000+ | ETH |
+| BNB Chain | `bnb` | 2,100+ | 600+ | — | 49,000+ | BNB |
+| Base | `base` | 2,100+ | 100+ | — | 140,000+ | ETH |
+| Robinhood Chain | `rh` | 2,100+ | 650+ | — | 16,000+ | ETH |
+| Elysium | `elysium` | 2,100+ | 50+ | — | — | HYPE |
 
 *As of December 2026 — the lists grow every month.*
 
 ## Solana KOL API
 
-Solana has the deepest coverage: KOL, Smart Money and Whale wallets, live market cap and unrealized PnL, pump.fun tokens and **KOL bundle detection** (KOLs buying through Jito bundles together with their side wallets).
+Solana has the deepest coverage: KOL, Smart Money and Whale wallets, unrealized PnL, pump.fun tokens and **KOL bundle detection** (KOLs buying through Jito bundles together with their side wallets).
 
 ```bash
 # Every Solana KOL wallet with name, X profile and picture
@@ -67,6 +70,20 @@ curl "https://api.cabalspy.xyz/v1/wallets/leaderboard?blockchain=eth&type=smart&
 
 Combine both in one signal: `kol` and `smart` filters gate a token on KOL **and** smart money buys at the same time.
 
+## Deployer API
+
+Who created this token, and how did their other launches end? 380,000+ deployer wallets and 2.7M+ launches on Solana, BNB Chain, Base, Ethereum and Robinhood Chain:
+
+```bash
+# The dev behind a token: record, rugs, own position
+curl "https://api.cabalspy.xyz/v1/tokens/deployer?blockchain=solana&mint=MINT_ADDRESS&api_key=YOUR_KEY"
+
+# Tokens close to completing their curve
+curl "https://api.cabalspy.xyz/v1/tokens/almost-bonded?blockchain=solana&api_key=YOUR_KEY"
+```
+
+Bond rate and bond-based tiers exist on Solana, BNB Chain and Robinhood Chain. Launches, migrations, almost bonded tokens and rugs can be pushed to your server with [webhooks](https://docs.cabalspy.xyz/webhooks), and the [deployer widget](https://docs.cabalspy.xyz/deployer-widget) shows a dev's launches on your site for free.
+
 ## Multichain KOL API
 
 One schema for every chain — only `blockchain` changes.
@@ -92,7 +109,7 @@ Trades arrive within a second of landing on-chain. One socket at `wss://stream.c
 | `holder` | live holder table of a token |
 | `balance` | native balance of a wallet |
 | `signal` | cluster, entry and exit signals |
-| `count` | how many tracked wallets are in a token |
+| `count` | how many KOL wallets are in a token |
 | `bundle` | KOL bundle and side-wallet detection (Solana) |
 | `deployer` | token launches, migrations and the dev's own trades (all chains except Elysium) |
 | `call` | curated token calls |
@@ -107,7 +124,8 @@ Trades arrive within a second of landing on-chain. One socket at `wss://stream.c
 | Signals | `/v1/signals` · `/v1/signals/history` · `/v1/analytics` |
 | Calls | `/v1/calls` · `/v1/calls/stats` |
 | Bundles | `/v1/bundle` (Solana) |
-| Deployers | `/v1/tokens/deployer` · `/v1/deployers/leaderboard` · `/v1/deployers/feed` · [all deployer endpoints](https://docs.cabalspy.xyz/Data-APIs) |
+| Deployers | `/v1/tokens/deployer` · `/v1/tokens/almost-bonded` · `/v1/deployers/profile` · `/v1/deployers/tokens` · `/v1/deployers/activity` · `/v1/deployers/history` · `/v1/deployers/linked` · `/v1/deployers/best-tokens` · `/v1/deployers/leaderboard` · `/v1/deployers/feed` · `/v1/deployers/stats` ([docs](https://docs.cabalspy.xyz/deployer-profile)) |
+| Webhooks | `/v1/webhooks` ([docs](https://docs.cabalspy.xyz/webhooks)) |
 
 Full reference: **[docs.cabalspy.xyz](https://docs.cabalspy.xyz/)**
 
@@ -154,6 +172,9 @@ KOLs are known personalities. Smart money wallets are anonymous traders selected
 **Which chains does the KOL API support?**
 Solana, Ethereum, BNB Chain, Base, Robinhood Chain and Elysium. Solana additionally has whale wallets and bundle detection.
 
+**Can I check the dev of a token?**
+Yes. The Deployer API covers 380,000+ deployer wallets with their launch history, rugs and own trades, on every chain except Elysium.
+
 **Is there a free tier?**
 Yes — the demo endpoint needs no key, and the free plan includes monthly credits. See [pricing](https://www.cabalspy.xyz/pricing/).
 
@@ -162,7 +183,7 @@ Yes — through the [MCP server](https://github.com/CabalSpy/CabalSpy-MCP-Server
 
 ## Links
 
-[Website](https://www.cabalspy.xyz/) · [KOL API](https://www.cabalspy.xyz/kol-api/) · [Solana KOL API](https://www.cabalspy.xyz/solana-kol-api/) · [Smart Money API](https://www.cabalspy.xyz/smart-money-api/) · [Docs](https://docs.cabalspy.xyz/) · [Pricing](https://www.cabalspy.xyz/pricing/) · [Leaderboard](https://leaderboard.cabalspy.xyz/) · [X @CabalSpySol](https://x.com/CabalSpySol) · [Discord](https://discord.gg/YgTPeZ2UYc) · [Telegram](https://t.me/CabalSpyPortal)
+[Website](https://www.cabalspy.xyz/) · [KOL API](https://www.cabalspy.xyz/kol-api/) · [Solana KOL API](https://www.cabalspy.xyz/solana-kol-api/) · [Smart Money API](https://www.cabalspy.xyz/smart-money-api/) · [Deployer API](https://www.cabalspy.xyz/deployer-api/) · [Docs](https://docs.cabalspy.xyz/) · [Pricing](https://www.cabalspy.xyz/pricing/) · [Leaderboard](https://leaderboard.cabalspy.xyz/) · [X @CabalSpySol](https://x.com/CabalSpySol) · [Discord](https://discord.gg/YgTPeZ2UYc) · [Telegram](https://t.me/CabalSpyPortal)
 
 ## License
 
