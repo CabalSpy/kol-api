@@ -29,12 +29,12 @@ For real-time data get a free API key at **[apidashboard.cabalspy.xyz](https://a
 
 | Chain | `blockchain` | KOL wallets | Smart Money wallets | Whales | Currency |
 |---|---|---|---|---|---|
-| Solana | `solana` | 1,200+ | 1,000+ | ✓ | SOL |
-| Ethereum | `eth` | 1,700+ | 700+ | — | ETH |
-| BNB Chain | `bnb` | 1,700+ | 600+ | — | BNB |
-| Base | `base` | 1,700+ | 100+ | — | ETH |
-| Robinhood Chain | `rh` | 1,700+ | 650+ | — | ETH |
-| Elysium | `elysium` | 1,700+ | 50+ | — | HYPE |
+| Solana | `solana` | 1,300+ | 1,000+ | ✓ | SOL |
+| Ethereum | `eth` | 2,100+ | 700+ | — | ETH |
+| BNB Chain | `bnb` | 2,100+ | 600+ | — | BNB |
+| Base | `base` | 2,100+ | 100+ | — | ETH |
+| Robinhood Chain | `rh` | 2,100+ | 650+ | — | ETH |
+| Elysium | `elysium` | 2,100+ | 50+ | — | HYPE |
 
 *As of December 2026 — the lists grow every month.*
 
@@ -94,6 +94,7 @@ Trades arrive within a second of landing on-chain. One socket at `wss://stream.c
 | `signal` | cluster, entry and exit signals |
 | `count` | how many tracked wallets are in a token |
 | `bundle` | KOL bundle and side-wallet detection (Solana) |
+| `deployer` | token launches, migrations and the dev's own trades (all chains except Elysium) |
 | `call` | curated token calls |
 
 ## REST endpoints
@@ -106,6 +107,7 @@ Trades arrive within a second of landing on-chain. One socket at `wss://stream.c
 | Signals | `/v1/signals` · `/v1/signals/history` · `/v1/analytics` |
 | Calls | `/v1/calls` · `/v1/calls/stats` |
 | Bundles | `/v1/bundle` (Solana) |
+| Deployers | `/v1/tokens/deployer` · `/v1/deployers/leaderboard` · `/v1/deployers/feed` · [all deployer endpoints](https://docs.cabalspy.xyz/Data-APIs) |
 
 Full reference: **[docs.cabalspy.xyz](https://docs.cabalspy.xyz/)**
 
@@ -137,7 +139,7 @@ board = client.wallets.leaderboard(blockchain="solana", type="kol", period="7d")
 ### Example projects
 
 - [Leaderboard-Demo](https://github.com/CabalSpy/Leaderboard-Demo) — KOL and smart money leaderboard
-- [Wallet-Tracker-Demo](https://github.com/CabalSpy/Wallet-Tracker-Demo) — wallet tracker in Next.js
+- [Wallet-Tracker-Demo](https://github.com/CabalSpy/Wallet-Tracker-Demo) — wallet tracker in TypeScript
 - [kol-realtime-holder-table](https://github.com/CabalSpy/kol-realtime-holder-table) — live KOL holder table with bundle detection
 - [kol-tradingview-integration](https://github.com/CabalSpy/kol-tradingview-integration) — KOL buys and sells on TradingView charts
 
