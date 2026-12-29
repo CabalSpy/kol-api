@@ -49,8 +49,8 @@ Solana has the deepest coverage: KOL, Smart Money and Whale wallets, unrealized 
 # Every Solana KOL wallet with name, X profile and picture
 curl "https://api.cabalspy.xyz/v1/wallets?blockchain=solana&type=kol&api_key=YOUR_KEY"
 
-# Best Solana KOLs of the last 7 days by PnL
-curl "https://api.cabalspy.xyz/v1/wallets/leaderboard?blockchain=solana&type=kol&period=7d&limit=25&api_key=YOUR_KEY"
+# Best Solana KOLs of the last 7 days by PnL percentage
+curl "https://api.cabalspy.xyz/v1/analytics?blockchain=solana&type=kol&mode=top_performers&period=7d&limit=25&api_key=YOUR_KEY"
 
 # Live cluster signal: 5+ KOLs bought the same token within an hour
 curl "https://api.cabalspy.xyz/v1/signals?blockchain=solana&type=kol&mode=cluster&min_wallets=5&hours=1&api_key=YOUR_KEY"
