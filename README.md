@@ -12,6 +12,7 @@
 - **3,000+ Smart Money wallets**, selected by on-chain track record
 - **Whale wallets** on Solana
 - **380,000+ token deployer wallets** (devs) and 2.7M+ tracked launches: tier, bond rate, rugs, dev trades, almost bonded tokens
+- **Sniper wallets**: first buy within 3 seconds of a token's first trade, with PnL, win rate, hold time, leaderboard, live stream and webhooks (all chains except Elysium)
 - **Snipers and insiders** per token: count and share of the supply, for snipers also right after launch
 - Curated calls with measured hit rates, and webhooks for launches, migrations and rugs
 - Live trades, holdings, realized and unrealized PnL, leaderboards, cluster signals and bundle detection
@@ -85,6 +86,20 @@ curl "https://api.cabalspy.xyz/v1/tokens/almost-bonded?blockchain=solana&api_key
 
 Bond rate and bond-based tiers exist on Solana, BNB Chain and Robinhood Chain. Launches, migrations, almost bonded tokens and rugs can be pushed to your server with [webhooks](https://docs.cabalspy.xyz/webhooks), and the [deployer widget](https://docs.cabalspy.xyz/deployer-widget) shows a dev's launches on your site for free.
 
+## Sniper API
+
+Who bought within 3 seconds of the first trade, and what did they make of it? On Solana, BNB Chain, Base, Ethereum and Robinhood Chain:
+
+```bash
+# The best sniper wallets of the last 30 days
+curl "https://api.cabalspy.xyz/v1/snipers/leaderboard?blockchain=solana&period=30d&api_key=YOUR_KEY"
+
+# Every sniper of a token: entry, sells, PnL, what they still hold
+curl "https://api.cabalspy.xyz/v1/tokens/snipers?blockchain=solana&mint=MINT_ADDRESS&api_key=YOUR_KEY"
+```
+
+The `sniper` stream sends snipes, further buys, sells and exits live, and a [webhook](https://docs.cabalspy.xyz/webhooks) follows a single sniper wallet.
+
 ## Multichain KOL API
 
 One schema for every chain — only `blockchain` changes.
@@ -113,6 +128,7 @@ Trades arrive within a second of landing on-chain. One socket at `wss://stream.c
 | `count` | how many KOL wallets are in a token |
 | `bundle` | KOL bundle and side-wallet detection (Solana) |
 | `deployer` | token launches, migrations and the dev's own trades (all chains except Elysium) |
+| `sniper` | snipes, further buys, sells and exits of sniper wallets (all chains except Elysium) |
 | `call` | curated token calls |
 
 ## REST endpoints
@@ -126,6 +142,7 @@ Trades arrive within a second of landing on-chain. One socket at `wss://stream.c
 | Calls | `/v1/calls` · `/v1/calls/stats` |
 | Bundles | `/v1/bundle` (Solana) |
 | Deployers | `/v1/tokens/deployer` · `/v1/tokens/almost-bonded` · `/v1/deployers/profile` · `/v1/deployers/tokens` · `/v1/deployers/activity` · `/v1/deployers/history` · `/v1/deployers/linked` · `/v1/deployers/best-tokens` · `/v1/deployers/leaderboard` · `/v1/deployers/feed` · `/v1/deployers/stats` ([docs](https://docs.cabalspy.xyz/deployer-profile)) |
+| Snipers | `/v1/snipers/leaderboard` · `/v1/snipers/profile` · `/v1/snipers/snipes` · `/v1/snipers/activity` · `/v1/snipers/calendar` · `/v1/snipers/linked` · `/v1/snipers/stats` · `/v1/tokens/snipers` · `/v1/tokens/first-buyers` · `/v1/tokens/snipers/chart` · `/v1/deployers/snipers` · `POST /v1/tokens/snipers/batch` · `POST /v1/wallets/classify` ([docs](https://docs.cabalspy.xyz/sniper-leaderboard)) |
 | Webhooks | `/v1/webhooks` ([docs](https://docs.cabalspy.xyz/webhooks)) |
 
 Full reference: **[docs.cabalspy.xyz](https://docs.cabalspy.xyz/)**
@@ -175,6 +192,9 @@ Solana, Ethereum, BNB Chain, Base, Robinhood Chain and Elysium. Solana additiona
 
 **Can I check the dev of a token?**
 Yes. The Deployer API covers 380,000+ deployer wallets with their launch history, rugs and own trades, on every chain except Elysium.
+
+**Can I track sniper wallets?**
+Yes. The Sniper API lists wallets that buy within 3 seconds of a token's first trade, with entry, exits, PnL and win rate, on every chain except Elysium.
 
 **Is there a free tier?**
 Yes — the demo endpoint needs no key, and the free plan includes monthly credits. See [pricing](https://www.cabalspy.xyz/pricing/).
